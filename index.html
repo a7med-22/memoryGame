@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Master - Professional Card Game</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="game-container">
+      <h1 class="game-title">Memory Master</h1>
+      <p class="game-subtitle">Match all pairs within 5 minutes</p>
+
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="stat-label">Moves</div>
+          <div class="stat-value" id="movesDisplay">0</div>
+        </div>
+        <div class="stat-card timer-card" id="timerCard">
+          <div class="stat-label">Time</div>
+          <div class="stat-value" id="timerDisplay">5:00</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pairs</div>
+          <div class="stat-value" id="pairsDisplay">0/8</div>
+        </div>
+      </div>
+
+      <div class="game-board" id="gameBoard"></div>
+
+      <div class="controls">
+        <button class="btn btn-primary" onclick="startNewGame()">
+          New Game
+        </button>
+        <button class="btn btn-secondary" onclick="resetCurrentGame()">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div id="gameModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-title" id="modalTitle">Game Complete!</div>
+
+        <div class="stars-container" id="starsContainer"></div>
+
+        <div class="score-grid" id="scoreGrid"></div>
+
+        <div class="rating-text" id="ratingText"></div>
+
+        <button class="btn btn-primary" onclick="closeModalAndRestart()">
+          Play Again
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

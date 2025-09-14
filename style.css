@@ -1,0 +1,408 @@
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+
+  body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #333;
+  }
+
+  .game-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+  }
+
+  .game-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+  }
+
+  .game-subtitle {
+      color: #6b7280;
+      font-size: 1rem;
+      margin-bottom: 32px;
+      font-weight: 400;
+  }
+
+  .stats-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+  }
+
+  .stat-card {
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 12px;
+      transition: transform 0.2s ease;
+  }
+
+  .stat-card:hover {
+      transform: translateY(-2px);
+  }
+
+  .stat-label {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+  }
+
+  .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+  }
+
+  .timer-card {
+      background: linear-gradient(135deg, #fef3c7, #fbbf24);
+  }
+
+  .timer-warning {
+      background: linear-gradient(135deg, #fee2e2, #ef4444);
+      animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+
+      0%,
+      100% {
+          opacity: 1;
+      }
+
+      50% {
+          opacity: 0.8;
+      }
+  }
+
+  .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+  }
+
+  .card {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+  }
+
+  .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+  }
+
+  .card:hover::before {
+      opacity: 1;
+  }
+
+  .card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(102, 126, 234, 0.3);
+  }
+
+  .card.flipped {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      transform: rotateY(180deg) scale(1.05);
+      border-color: #10b981;
+  }
+
+  .card.matched {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: white;
+      border-color: #3b82f6;
+      animation: matchSuccess 0.6s ease;
+  }
+
+  @keyframes matchSuccess {
+      0% {
+          transform: scale(1);
+      }
+
+      50% {
+          transform: scale(1.1);
+      }
+
+      100% {
+          transform: scale(1);
+      }
+  }
+
+  .card.hidden {
+      background: linear-gradient(135deg, #f1f5f9, #cbd5e1);
+      color: #64748b;
+      font-size: 1.5rem;
+  }
+
+  .controls {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+  }
+
+  .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+  }
+
+  .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 0.5s;
+  }
+
+  .btn:hover::before {
+      left: 100%;
+  }
+
+  .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+  }
+
+  .btn-secondary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+  }
+
+  .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+  }
+
+  .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+      from {
+          opacity: 0;
+      }
+
+      to {
+          opacity: 1;
+      }
+  }
+
+  .modal-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      max-width: 450px;
+      width: 90%;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+      animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes slideIn {
+      from {
+          opacity: 0;
+          transform: translate(-50%, -45%) scale(0.95);
+      }
+
+      to {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+      }
+  }
+
+  .modal-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+  }
+
+  .stars-container {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 24px 0;
+      font-size: 2.5rem;
+  }
+
+  .star {
+      transition: all 0.3s ease;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+
+  .star.filled {
+      color: #fbbf24;
+      animation: starFill 0.5s ease;
+  }
+
+  .star.empty {
+      color: #e5e7eb;
+  }
+
+  @keyframes starFill {
+      0% {
+          transform: scale(0.8);
+          opacity: 0.5;
+      }
+
+      50% {
+          transform: scale(1.2);
+      }
+
+      100% {
+          transform: scale(1);
+          opacity: 1;
+      }
+  }
+
+  .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+  }
+
+  .score-item {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+  }
+
+  .score-label {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 500;
+      margin-bottom: 4px;
+  }
+
+  .score-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e293b;
+  }
+
+  .perfect-score {
+      color: #10b981;
+  }
+
+  .actual-score {
+      color: #3b82f6;
+  }
+
+  .time-score {
+      color: #f59e0b;
+  }
+
+  .rating-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #4338ca;
+      margin: 16px 0;
+  }
+
+  @media (max-width: 480px) {
+      .game-container {
+          padding: 24px;
+      }
+
+      .game-title {
+          font-size: 2rem;
+      }
+
+      .stats-container {
+          grid-template-columns: 1fr;
+          gap: 12px;
+      }
+
+      .game-board {
+          gap: 8px;
+      }
+
+      .card {
+          font-size: 1.5rem;
+      }
+  }
